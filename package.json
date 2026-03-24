@@ -21,6 +21,7 @@
         "@storybook/addon-essentials": "^8.0.0",
         "@storybook/html": "^8.0.0",
         "@storybook/html-vite": "^8.0.0",
+        "@types/node": "^25.5.0",
         "jsdom": "^27.0.1",
         "storybook": "^8.0.0",
         "typescript": "^5.4.0",

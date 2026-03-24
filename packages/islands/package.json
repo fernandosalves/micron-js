@@ -1,9 +1,42 @@
 {
-    "name": "@micron/islands",
+    "name": "@micronjs/islands",
     "version": "0.1.0",
     "type": "module",
-    "main": "./src/index.ts",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "files": ["dist"],
     "exports": {
-        ".": "./src/index.ts"
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "scripts": {
+        "build": "tsc",
+        "dev": "tsc --watch",
+        "test": "vitest run"
+    },
+    "keywords": [
+        "web-components",
+        "framework",
+        "islands",
+        "ssr",
+        "resumability",
+        "binary"
+    ],
+    "author": "Fernando Alves",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/fernandosalves/micron-js.git"
+    },
+    "bugs": {
+        "url": "https://github.com/fernandosalves/micron-js/issues"
+    },
+    "homepage": "https://github.com/fernandosalves/micron-js#readme",
+    "devDependencies": {
+        "typescript": "^5.4.0",
+        "vitest": "^2.0.0",
+        "@types/node": "^20.0.0"
     }
 }

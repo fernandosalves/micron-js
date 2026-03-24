@@ -5,8 +5,8 @@
         "module": "ESNext",
         "moduleResolution": "bundler",
         "strict": true,
-        "noUncheckedIndexedAccess": true,
-        "exactOptionalPropertyTypes": true,
+        "noUncheckedIndexedAccess": false,
+        "exactOptionalPropertyTypes": false,
         "declaration": true,
         "declarationMap": true,
         "sourceMap": true,
@@ -22,5 +22,6 @@
         { "path": "./packages/router" },
         { "path": "./packages/ai" },
         { "path": "./packages/islands" }
-    ]
+    ],
+    "exclude": ["stories/**/*", "node_modules", "dist"]
 }

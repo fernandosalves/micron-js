@@ -1,9 +1,45 @@
 {
-    "name": "@micron/wasm",
+    "name": "@micronjs/wasm",
     "version": "0.1.0",
     "type": "module",
-    "main": "./src/index.ts",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "files": ["dist", "pkg"],
     "exports": {
-        ".": "./src/index.ts"
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "scripts": {
+        "build": "tsc",
+        "build:wasm": "wasm-pack build --target web --out-dir ./pkg",
+        "dev": "tsc --watch",
+        "test": "vitest run",
+        "prepublishOnly": "npm run build && npm run build:wasm"
+    },
+    "keywords": [
+        "web-components",
+        "framework",
+        "wasm",
+        "rust",
+        "webassembly",
+        "signals",
+        "reactive",
+        "performance"
+    ],
+    "author": "Fernando Alves",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/fernandosalves/micron-js.git"
+    },
+    "bugs": {
+        "url": "https://github.com/fernandosalves/micron-js/issues"
+    },
+    "homepage": "https://github.com/fernandosalves/micron-js#readme",
+    "devDependencies": {
+        "typescript": "^5.4.0",
+        "vitest": "^2.0.0"
     }
 }

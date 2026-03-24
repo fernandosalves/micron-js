@@ -2,6 +2,83 @@
 
 > A next-generation web component framework. Not an evolution of what exists — a rethink from first principles.
 
+[![npm version](https://img.shields.io/npm/v/@micronjs/core/alpha?style=flat-square&labelColor=0f172a)](https://www.npmjs.com/package/@micronjs/core)
+[![npm downloads](https://img.shields.io/npm/dm/@micronjs/core?style=flat-square&labelColor=0f172a)](https://www.npmjs.com/package/@micronjs/core)
+
+---
+
+## Installation
+
+### Quick Start
+
+Install the core framework:
+
+```bash
+npm install @micronjs/core
+```
+
+### Individual Packages
+
+```bash
+# Core framework
+npm install @micronjs/core
+
+# Optional packages
+npm install @micronjs/css
+npm install @micronjs/router
+npm install @micronjs/ai
+npm install @micronjs/worker
+npm install @micronjs/wasm
+npm install @micronjs/islands
+```
+
+### Usage Example
+
+```typescript
+import { $, $computed, component, el, text, each, when, on, bind } from '@micronjs/core';
+import { cssSignal } from '@micronjs/css';
+
+export default component('x-todo', {
+  props: { title: String },
+  
+  setup({ title }) {
+    const items = $<string[]>([]);
+    const input = $('');
+    const filter = $<'all' | 'done'>('all');
+
+    const add = () => {
+      if (!input().trim()) return;
+      items.update(list => [...list, input()]);
+      input.set('');
+    };
+
+    const filtered = $computed(() => 
+      filter() === 'done' ? items().filter(i => i.startsWith('✓')) : items()
+    );
+
+    // CSS Custom Property binding
+    cssSignal(document.documentElement, {
+      '--todo-accent': $computed(() => items().length > 0 ? '#4f46e5' : '#94a3b8'),
+    });
+
+    return el('div', { class: 'todo' }, [
+      el('h1', text(title)),
+      el('div', { class: 'input-row' }, [
+        el('input', { ...bind(input), placeholder: 'Add item…' }),
+        el('button', { ...on('click', add) }, text('Add')),
+      ]),
+      el('ul', each(filtered, (item, i) => 
+        el('li', { key: i, class: 'item' }, text(item))
+      )),
+      when(
+        $computed(() => items().length === 0),
+        el('p', { class: 'empty' }, text('Nothing yet.'))
+      ),
+    ]);
+  },
+});
+```
+
 ---
 
 ## The Four Bets
@@ -18,13 +95,13 @@
 ## Package Map
 
 ```
-@micron/core      — Signals ($, $computed), scheduler, el() hyperscript, component(), context
-@micron/worker    — RenderWorker, DomPatcher, binary PatchRingBuffer protocol
-@micron/wasm      — Rust reactive core (lib.rs) + TS fallback + auto-loader
-@micron/css       — cssSignal(), cssVar(), defineTheme(), adoptedStyleSheet()
-@micron/router    — XRouter, defineRoute<TParams, TData>(), typed navigation
-@micron/ai        — stream(), infer(), reactiveStream() — AI-native streaming primitives
-@micron/islands   — captureSnapshot(), injectSnapshot(), resumeFromDOM() — binary resumability
+@micronjs/core    — Signals ($, $computed), scheduler, el() hyperscript, component(), context
+@micronjs/worker  — RenderWorker, DomPatcher, binary PatchRingBuffer protocol
+@micronjs/wasm    — Rust reactive core (lib.rs) + TS fallback + auto-loader
+@micronjs/css     — cssSignal(), cssVar(), defineTheme(), adoptedStyleSheet()
+@micronjs/router  — XRouter, defineRoute<TParams, TData>(), typed navigation
+@micronjs/ai      — stream(), infer(), reactiveStream() — AI-native streaming primitives
+@micronjs/islands — captureSnapshot(), injectSnapshot(), resumeFromDOM() — binary resumability
 ```
 
 ---
@@ -32,8 +109,8 @@
 ## Quick Start
 
 ```ts
-import { $, $computed, component, el, text, each, when, on, bind } from '@micron/core';
-import { cssSignal } from '@micron/css';
+import { $, $computed, component, el, text, each, when, on, bind } from '@micronjs/core';
+import { cssSignal } from '@micronjs/css';
 
 export default component('x-todo', {
   props: { title: String },
